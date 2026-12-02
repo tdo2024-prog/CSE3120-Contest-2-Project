@@ -11,3 +11,13 @@ phrase9 BYTE "Let the blessings stack overflow",0
 phrase10 BYTE "INC ECX",0
 phrase11 BYTE "DEC ESI",0
 phrase12 BYTE "JNE EndOfLoopBody",0
+
+; jarvis dialogue and humor
+phrase13 BYTE "Sir the build completed with reservations",0
+phrase14 BYTE "I have prepared several bad ideas",0
+phrase15 BYTE "That was bold even for you",0
+phrase16 BYTE "Power levels are mostly encouraging",0
+phrase17 BYTE "I ran the numbers they look dramatic",0
+phrase18 BYTE "Please try not to break the ceiling",0
+phrase19 BYTE "The suit would not recommend that",0
+phrase20 BYTE "I am detecting confidence without evidence",0
