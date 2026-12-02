@@ -64,4 +64,9 @@ phraseTable LABEL DWORD
    DWORD OFFSET phrase37, OFFSET phrase38, OFFSET phrase39, OFFSET phrase40
    DWORD OFFSET phrase41, OFFSET phrase42, OFFSET phrase43, OFFSET phrase44
 
-   
+phraseTableEnd LABEL DWORD
+PHRASE_TOTAL = (phraseTableEnd - phraseTable) / 4
+
+phraseCount DWORD PHRASE_TOTAL
+usedFlags BYTE PHRASE_TOTAL DUP(0) ; one byte allocated for each phrase
+usedCount DWORD 0
