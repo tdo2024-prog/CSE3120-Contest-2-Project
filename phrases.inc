@@ -39,3 +39,13 @@ phrase33 BYTE "I have isolated the dramatic variables",0
 phrase34 BYTE "The armor has trust issues again",0
 phrase35 BYTE "The diagnostics have entered their flop era",0
 phrase36 BYTE "The protocol was more of a suggestion",0
+
+; increasingly strange...
+phrase37 BYTE "The machine knows what you did",0
+phrase38 BYTE "Something in the system is blinking back",0
+phrase39 BYTE "The logs are becoming self aware",0
+phrase40 BYTE "I do not remember authorizing that",0
+phrase41 BYTE "Someone else has used this terminal",0
+phrase42 BYTE "The silence between keys is suspicious",0
+phrase43 BYTE "I thought that process was terminated",0
+phrase44 BYTE "That was not a system message",0
