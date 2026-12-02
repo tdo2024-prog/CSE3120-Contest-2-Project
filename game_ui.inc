@@ -42,3 +42,7 @@ CheckSeconds:
    mov dh, BYTE PTR consoleInfo.dwCursorPosition.Y
    mov dl, BYTE PTR consoleInfo.dwCursorPosition.X
    call Gotoxy
+
+CountdownDone:
+   ret
+ShowCountdown ENDP
