@@ -49,3 +49,19 @@ phrase41 BYTE "Someone else has used this terminal",0
 phrase42 BYTE "The silence between keys is suspicious",0
 phrase43 BYTE "I thought that process was terminated",0
 phrase44 BYTE "That was not a system message",0
+
+; one table of phrase addresses (Irvine, Ch. 4.4)
+phraseTable LABEL DWORD
+   DWORD OFFSET phrase1, OFFSET phrase2, OFFSET phrase3, OFFSET phrase4
+   DWORD OFFSET phrase5, OFFSET phrase6, OFFSET phrase7, OFFSET phrase8
+   DWORD OFFSET phrase9, OFFSET phrase10, OFFSET phrase11, OFFSET phrase12
+   DWORD OFFSET phrase13, OFFSET phrase14, OFFSET phrase15, OFFSET phrase16
+   DWORD OFFSET phrase17, OFFSET phrase18, OFFSET phrase19, OFFSET phrase20
+   DWORD OFFSET phrase21, OFFSET phrase22, OFFSET phrase23, OFFSET phrase24
+   DWORD OFFSET phrase25, OFFSET phrase26, OFFSET phrase27, OFFSET phrase28
+   DWORD OFFSET phrase29, OFFSET phrase30, OFFSET phrase31, OFFSET phrase32
+   DWORD OFFSET phrase33, OFFSET phrase34, OFFSET phrase35, OFFSET phrase36
+   DWORD OFFSET phrase37, OFFSET phrase38, OFFSET phrase39, OFFSET phrase40
+   DWORD OFFSET phrase41, OFFSET phrase42, OFFSET phrase43, OFFSET phrase44
+
+   
