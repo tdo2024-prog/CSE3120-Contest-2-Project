@@ -34,3 +34,19 @@ msgSelected BYTE "Selected duration (seconds): ",0
 msgReady BYTE "Press SPACEBAR to start...",0Dh,0Ah,0
 msgStarted BYTE "Let's begin!",0Dh,0Ah,0
 msgReplay BYTE "Press R to replay, press any other key to exit.",0Dh,0Ah,0
+
+; Timer values (Irvine, Ch. 5, Sec. 5.4.3)
+startTime DWORD 0
+durationMs DWORD 0
+userBuffer BYTE 64 DUP(0)  ; 64-byte buffer initialized to zero
+inputIndex DWORD 0         ; tracks number of characters tyoed
+targetPtr DWORD 0          ; stores address of chosen phrase
+correctCount DWORD 0       ; # of correctly typed phrases
+correctChars DWORD 0       ; characters from correct submission 
+elapsedMs DWORD 0          ; actual duration in ms
+
+msgCountdown BYTE "TIME LEFT: ",0 ; countdown display and cursor position
+msgClear BYTE "   ",0
+lastSeconds DWORD -1
+outHandle HANDLE ?
+consoleInfo CONSOLE_SCREEN_BUFFER_INFO <>
