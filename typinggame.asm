@@ -14,3 +14,23 @@ INCLUDE Irvine32.inc
 
 .data
 INCLUDE phrases.inc ; use our phrase bank
+
+; title of game diplayed in cyan, menu and gameplay in light gray
+msgTitle BYTE "========================================",0Dh,0Ah
+         BYTE "       ESCAPE THE CPU // TERMINAL       ",0Dh,0Ah
+         BYTE "========================================",0Dh,0Ah
+         BYTE "        SYSTEM STATUS: ONLINE           ",0Dh,0Ah,0
+
+msgTimeUp BYTE "Time's up... how'd you do?",0Dh,0Ah,0
+
+; Timer menu (Irvine, Chapter 3.4)
+msgMenu BYTE "Select timer:",0Dh,0Ah
+        BYTE "[1] 30 seconds",0Dh,0Ah
+        BYTE "[2] 60 seconds",0Dh,0Ah,0
+
+timerSeconds DWORD 0
+msgSelected BYTE "Selected duration (seconds): ",0
+
+msgReady BYTE "Press SPACEBAR to start...",0Dh,0Ah,0
+msgStarted BYTE "Let's begin!",0Dh,0Ah,0
+msgReplay BYTE "Press R to replay, press any other key to exit.",0Dh,0Ah,0
