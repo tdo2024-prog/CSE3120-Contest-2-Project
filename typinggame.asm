@@ -41,7 +41,7 @@ lock1Unlocked BYTE 0       ; changed to 1 when unlocked
 lock2Unlocked BYTE 0       ; changed to 1 when unlocked
 lock3Unlocked BYTE 0       ; changed to 1 when unlocked
 
-targetPerLock DWORD 10      ; must successfully 10 phrases to move on to next lock
+targetPerLock DWORD 3      ; must successfully 3 phrases to move on to next lock
 lockSuccessCount DWORD 0    ; tracks the successes on the current lock
 msgLockProgress BYTE "LOCK UNLOCKED! Moving onto the next security tier...", 0Dh, 0Ah, 0
 msgIncorrect BYTE 0Dh, 0Ah, "INCORRECT! Moving to next prompt...", 0Dh, 0Ah, 0
@@ -88,8 +88,6 @@ main PROC
    mul ebx
    mov durationMs, eax
    mov lastSeconds, -1
-   mov edx, OFFSET msgReady
-   call WriteString
 
    mov edx, OFFSET msgReady
    call WriteString
@@ -101,6 +99,7 @@ main PROC
    
     mov edx, OFFSET msgStarted
     call WriteString
+    call Crlf
     call GetMseconds
     mov startTime, eax
 
@@ -212,7 +211,7 @@ main PROC
         INVOKE Str_length, targetPtr
         add correctChars, eax
 
-        ; checking if 10 phrases is met
+        ; checking if 3 phrases is met
         mov eax, lockSuccessCount
         cmp eax, targetPerLock
         jge AdvanceLock
@@ -249,6 +248,7 @@ main PROC
         jmp ResetForNextLock
 
    ResetForNextLock:
+        call Clrscr
         mov inputIndex, 0
         mov BYTE PTR userBuffer, 0
         call GetMseconds
