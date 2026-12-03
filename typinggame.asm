@@ -193,6 +193,12 @@ main PROC
        mov eax, 750
        call Delay
 
+   FlushBuffer:
+       call ReadKey
+       jz BufferCleared
+       jmp FlushBuffer
+
+   BufferCleared:
        mov inputIndex, 0
        mov BYTE PTR userBuffer, 0
        jmp PickPhrase
