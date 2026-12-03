@@ -173,37 +173,6 @@ main PROC
    mov targetPtr, edx
    call WriteString
    call Crlf
-    
-    PhrasesAvailable:
-
-        mov eax, phraseCount  ; choose easier prompts before stranger dialogue
-        cmp usedCount, 2
-        jae ThirdPhrase
-        mov eax, 12
-        jmp RollPhrase
-    ThirdPhrase:
-        cmp usedCount, 2
-        jne RollPhrase
-        mov eax, 24
-    RollPhrase:
-        call RandomRange
-        cmp usedCount, 2
-        jne IndexReady
-        add eax, 12
-    IndexReady:
-        
-        mov ebx, eax          ; ebx holds random index for checking used phrases
-        cmp usedFlags[ebx], 0
-        jne PickPhrase        ; try again if phrase has been seen already
-        mov usedFlags[ebx], 1 ; mark phrase as seen
-        inc usedCount         ; add to count of chosen phrases
-
-    shl eax, 2            ; multiply index by 4 to find DWORD ptr
-    mov edx, phraseTable[eax]
-    mov targetPtr, edx    ; save chosen phrase address in edx
-    call WriteString
-    call Crlf
-
 
     GameTimerLoop: 
        call GetMseconds    ; current time in eax
