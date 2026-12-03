@@ -80,54 +80,27 @@ main PROC
 
    INVOKE GetStdHandle, -11 ; get windows output handle (Chapter 11)
    mov outHandle, eax
-
-   ShowMenu:
-       ; Display menu using Irvine32 (Chapter 5.4)
-       mov edx, OFFSET msgMenu
-       call WriteString
-
    
-   ; Select game duration. Irvine, Chapter 5.4 (ReadChar, WriteDec)
-    SelectTime:
+   mov timerSeconds, 30
+   mov eax, timerSeconds
+   mov ebx, 1000
+   mul ebx
+   mov durationMs, eax
+   mov lastSeconds, -1
+   mov edx, OFFSET msgReady
+   call WriteString
+
+   mov edx, OFFSET msgReady
+   call WriteString
+
+    WaitForSpace:
        call ReadChar
-       cmp al, '1'
-       je Set30
-
-       cmp al, '2'
-       jne SelectTime
-       mov timerSeconds, 60
-
-       jmp ShowTime
-
-    Set30:
-       mov timerSeconds, 30
-
-    ShowTime:
-       mov lastSeconds, -1  ; add the reset, to refresh countdown while playing
-       mov edx, OFFSET msgSelected
-       call WriteString
-       mov eax, timerSeconds
-       call WriteDec
-       call Crlf
-
-    mov edx, OFFSET msgReady
+       cmp al, ' '
+       jne WaitForSpace
+   
+    mov edx, OFFSET msgStarted
     call WriteString
-
-
-    WaitForSpace: 
-       call ReadChar  ; read a key into AL register
-       cmp al, ' '    ; compare with empty space 
-       jne WaitForSpace ; repeat if the spacebar wasnt pressed
-
-    mov edx, OFFSET msgStarted ; waits for the user to hit the spacebar to continue. 
-    call WriteString         ; Irvine, Ch. 5 and 6 (ReadChar, CMP, conditional jmp)
-
-    mov eax, timerSeconds ; then start the timer
-    mov ebx, 1000
-    mul ebx               ; MUL converts seconds -> milliseconds
-    mov durationMs, eax
-
-    call GetMseconds      ; read current time into eax, to save the starting time
+    call GetMseconds
     mov startTime, eax
 
     PickPhrase: 
@@ -211,7 +184,7 @@ main PROC
        mov inputIndex, 0
        mov BYTE PTR userBuffer, 0
        jmp PickPhrase
-       
+
     NoKeyPressed:
        
        mov eax, 10
@@ -315,9 +288,11 @@ main PROC
        mov correctChars, 0
        mov elapsedMs, 0
        mov inputIndex, 0
+       mov currentLock, 1
+       mov lockSuccessCount, 0
        mov BYTE PTR userBuffer, 0
        call Crlf
-       jmp ShowMenu       ; jump back to start menu
+       jmp WaitForSpace       ; jump back to start prompt
 
     ExitGame:
        INVOKE ExitProcess, 0
