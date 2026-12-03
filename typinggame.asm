@@ -46,6 +46,7 @@ lockSuccessCount DWORD 0    ; tracks the successes on the current lock
 msgLockProgress BYTE "LOCK UNLOCKED! Moving onto the next security tier...", 0Dh, 0Ah, 0
 msgIncorrect BYTE 0Dh, 0Ah, "INCORRECT! Moving to next prompt...", 0Dh, 0Ah, 0
 msgEscapeWin BYTE "ACCESS GRANTED: YOU ESCAPED THE CPU!", 0Dh, 0Ah, 0
+msgLockHeader   BYTE "--- CURRENT SECURITY TIER: LOCK #", 0
 
 
 ; Timer values (Irvine, Ch. 5, Sec. 5.4.3)
@@ -140,6 +141,12 @@ main PROC
         cmp usedFlags[ebx], 0
         jne PickPhrase
         mov usedFlags[ebx], 1
+
+   mov edx, OFFSET msgLockHeader
+   call WriteString
+   mov eax, currentLock
+   call WriteDec
+   call Crlf
 
    shl eax, 2
    mov edx, phraseTable[eax]
