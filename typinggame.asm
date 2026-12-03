@@ -160,7 +160,18 @@ main PROC
         call RandomRange
         add eax, 24
     
+    ; adding veritifcation for phrases to make sure theyre unqiue
     ValidatePhrase:
+        mov ebx, eax
+        cmp usedFlags[ebx], 0
+        jne PickPhrase
+        mov usedFlags[ebx], 1
+
+   shl eax, 2
+   mov edx, phraseTable[eax]
+   mov targetPtr, edx
+   call WriteString
+   call Crlf
     
     PhrasesAvailable:
 
