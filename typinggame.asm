@@ -142,6 +142,7 @@ main PROC
         jne PickPhrase
         mov usedFlags[ebx], 1
 
+   call Clrscr
    mov edx, OFFSET msgLockHeader
    call WriteString
    mov eax, currentLock
@@ -269,6 +270,7 @@ main PROC
 
     WinEscapeRoom:
         mov lock3Unlocked, 1
+        call Clrscr
         mov edx, OFFSET msgEscapeWin
         call WriteString
         jmp GameTimeUp
