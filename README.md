@@ -108,13 +108,3 @@ bin\typinggame.exe
 ```
 
 Stop if assembly or linking reports errors. The executable in `bin` must be rebuilt after source changes. The `.inc` files are included by the main source file and should not be assembled individually.
-
-## Demo checklist
-
-- [ ] Launch the rebuilt executable and display the difficulty menu.
-- [ ] Select Rookie and correct a mistyped character using Backspace.
-- [ ] Complete two phrases to advance to Lock 2; explain randomized selection and the timer formula.
-- [ ] In Nightmare mode, intentionally mistype a phrase and observe its replacement.
-- [ ] Verify the appropriate game-over screen, final statistics, and replay reset.
-
-This revision is a source-code update; local assembly, linking, and runtime testing are required before release.
