@@ -240,6 +240,14 @@ main PROC
         mov currentLock, 3
         jmp ResetForNextLock
 
+   ResetForNextLock:
+        mov inputIndex, 0
+        mov BYTE PTR userBuffer, 0
+        call GetMseconds
+        mov startTime, eax
+        mov lastSeconds, -1
+        jmp PickPhrase
+
     WinEscapeRoom:
         mov lock3Unlocked, 1
         mov edx, OFFSET msgEscapeWin
@@ -291,7 +299,16 @@ main PROC
        mov currentLock, 1
        mov lockSuccessCount, 0
        mov BYTE PTR userBuffer, 0
+
+       mov eax, timerSeconds
+       mov ebx, 1000
+       mul ebx
+       mov durationMs, eax
+       mov lastSeconds, -1
+
        call Crlf
+       mov edx, OFFSET msgReady
+       call WriteString
        jmp WaitForSpace       ; jump back to start prompt
 
     ExitGame:
