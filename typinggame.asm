@@ -203,6 +203,14 @@ main PROC
        call ColorTypedChar
        inc inputIndex
        jmp NoKeyPressed
+
+   InstantFail:
+       mov edx, OFFSET msgIncorrect
+       call WriteString
+       call Crlf
+       mov inputIndex, 0
+       mov BYTE PTR userBuffer, 0
+       jmp PickPhrase
        
     NoKeyPressed:
        
