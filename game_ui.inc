@@ -28,7 +28,7 @@ CheckSeconds:
    INVOKE GetConsoleScreenBufferInfo, outHandle, ADDR consoleInfo
 
    ; show countdown at column 0, row 4
-   mov dh, 4
+   mov dh, 3
    mov dl, 0
    call Gotoxy
    mov edx, OFFSET msgCountdown

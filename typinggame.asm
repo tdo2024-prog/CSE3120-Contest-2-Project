@@ -166,6 +166,11 @@ main PROC
    call crlf
    call crlf
 
+   ; moving the cursor for space for header
+   mov dh, 5
+   mov dl, 0
+   call Gotoxy
+
    ; adjusting target and phrase table 
    mov eax, ebx
    shl eax, 2
