@@ -148,6 +148,7 @@ main PROC
    call WriteDec
    call Crlf
 
+   mov eax, ebx
    shl eax, 2
    mov edx, phraseTable[eax]
    mov targetPtr, edx
