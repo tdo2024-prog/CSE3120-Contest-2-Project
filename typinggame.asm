@@ -273,14 +273,24 @@ main PROC
         call Clrscr
         mov edx, OFFSET msgEscapeWin
         call WriteString
-        jmp GameTimeUp
+
+        call GetMseconds
+        sub eax, startTime
+        mov elapsedMs, eax
+
+        call Crlf
+        call ShowScore
+        call ShowWPM
+
+        mov edx, OFFSET msgReplay
+        call WriteString
+        jmp WaitForReplay
 
     NextPhrase:
         call Crlf
         mov inputIndex, 0
         mov BYTE PTR userBuffer, 0
         jmp PickPhrase     ; choose another, unused, phrase
-
 
     GameTimeUp:
        call GetMseconds
@@ -300,6 +310,7 @@ main PROC
 
        mov edx, OFFSET msgReplay
        call WriteString
+       jmp WaitForReplay
 
     WaitForReplay:
        mov eax, 20
