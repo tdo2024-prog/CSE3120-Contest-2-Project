@@ -241,10 +241,22 @@ main PROC
 
     SubmitPhrase:
         INVOKE Str_compare, ADDR userBuffer, targetPtr   ; compare entered text with the target (Chapter 9.3)
-        jne NextPhrase     ; skips correctCount when they are different
-        inc correctCount   ; add to correct phrases when they match
-        INVOKE Str_length, targetPtr  ; receives the phrase address and returns its length in EAX
+        jne IncorrectPhrase
+
+        inc lockSuccessCount
+        inc correctCount
+        INVOKE Str_length, targetPtr
         add correctChars, eax
+
+        ; checking if 10 phrases is met
+        mov eax, lockSuccessCount
+        cmp eax, targetPerLock
+        jge Advance Lock
+        jmp NextPhrase
+        ;jne NextPhrase     ; skips correctCount when they are different
+        ;inc correctCount   ; add to correct phrases when they match
+        ;INVOKE Str_length, targetPtr  ; receives the phrase address and returns its length in EAX
+        ;add correctChars, eax
 
     NextPhrase:
         call Crlf
