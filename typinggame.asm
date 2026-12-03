@@ -21,7 +21,8 @@ msgTitle BYTE "========================================",0Dh,0Ah
          BYTE "========================================",0Dh,0Ah
          BYTE "        SYSTEM STATUS: ONLINE           ",0Dh,0Ah,0
 
-msgTimeUp BYTE "Time's up... how'd you do?",0Dh,0Ah,0
+msgTimeUp BYTE "Time's up, you didn't ESCAPE THE CPU!",0Dh,0Ah
+          BYTE "how'd you do?",0Dh,0Ah,0
 
 ; Timer menu (Irvine, Chapter 3.4)
 msgMenu BYTE "Select timer:",0Dh,0Ah
@@ -188,6 +189,10 @@ main PROC
        mov edx, OFFSET msgIncorrect
        call WriteString
        call Crlf
+
+       mov eax, 750
+       call Delay
+
        mov inputIndex, 0
        mov BYTE PTR userBuffer, 0
        jmp PickPhrase
