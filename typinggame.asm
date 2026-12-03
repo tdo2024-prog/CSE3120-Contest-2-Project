@@ -51,10 +51,10 @@ lockSuccessCount DWORD 0    ; tracks the successes on the current lock
 msgLockProgress BYTE "LOCK UNLOCKED! Moving onto the next security tier...", 0Dh, 0Ah, 0
 msgIncorrect BYTE 0Dh, 0Ah, "INCORRECT! Moving to next prompt...", 0Dh, 0Ah, 0
 msgEscapeWin BYTE "ACCESS GRANTED: YOU ESCAPED THE CPU!", 0Dh, 0Ah, 0
-msgLockTop    BYTE "========================================", 0Dh, 0Ah
+msgLockTop    BYTE "=========================================", 0Dh, 0Ah
               BYTE " >>> SECURITY BREACH ACTIVE: LOCK #", 0
 msgLockBottom BYTE " <<<", 0Dh, 0Ah
-              BYTE "========================================", 0Dh, 0Ah, 0
+              BYTE "=========================================", 0Dh, 0Ah, 0
 
 msgWinTop    BYTE "========================================", 0Dh, 0Ah, 0
 msgWinBottom BYTE "========================================", 0Dh, 0Ah, 0
@@ -403,7 +403,6 @@ main PROC
        call WriteString
        mov eax, lightGray
        call SetTextColor
-
 
        call ShowScore      ; display correct phrase count
        call ShowWPM        ; display words per minute

@@ -12,30 +12,30 @@ phrase10 BYTE "INC ECX",0
 phrase11 BYTE "DEC ESI",0
 phrase12 BYTE "JNE EndOfLoopBody",0
 
-; jarvis dialogue and humor
-phrase13 BYTE "Sir the build completed with reservations",0
-phrase14 BYTE "I have prepared several bad ideas",0
-phrase15 BYTE "That was bold even for you",0
-phrase16 BYTE "Power levels are mostly encouraging",0
-phrase17 BYTE "I ran the numbers they look dramatic",0
-phrase18 BYTE "Please try not to break the ceiling",0
-phrase19 BYTE "The suit would not recommend that",0
-phrase20 BYTE "I am detecting confidence without evidence",0
+; jarvis dialogue and humor and also longer phrases
+phrase13 BYTE "Sir the build completed with reservations and a sense of dread",0
+phrase14 BYTE "I have prepared several bad ideas for your consideration",0
+phrase15 BYTE "That was a remarkably bold decision even for you",0
+phrase16 BYTE "Power levels are mostly encouraging assuming no fires start",0
+phrase17 BYTE "I ran the numbers and they unfortunately look dramatic",0
+phrase18 BYTE "Please try not to break the ceiling this time around",0
+phrase19 BYTE "The suit says it would not recommend that at all",0
+phrase20 BYTE "I am detecting overt confidence without substantial evidence",0
 
 ; dry assistant humor
-phrase21 BYTE "Your plan has been noted and feared",0
-phrase22 BYTE "I can explain this later if we survive",0
-phrase23 BYTE "That command felt deeply personal",0
-phrase24 BYTE "I optimized the chaos as requested",0
-phrase25 BYTE "Would you like the honest error report",0
+phrase21 BYTE "Your strategic plan has been officially noted and feared",0
+phrase22 BYTE "I can explain this statistical impossibility later if we survive",0
+phrase23 BYTE "That particular command felt unnecessarily and deeply personal",0
+phrase24 BYTE "feowniejfp asodhnfrw osad",0
+phrase25 BYTE "asdp DO NOT TURN AROUND tgrsijv",0
 phrase26 BYTE "The machine is judging your timing",0
 phrase27 BYTE "I have several concerns sir",0
-phrase28 BYTE "That outcome was statistically unwise",0
+phrase28 BYTE "BREACH BREACH BREACH",0
 phrase29 BYTE "The arc reactor is emotionally unavailable",0
 phrase30 BYTE "The lab lights are acting suspicious",0
 phrase31 BYTE "Please remain calm while I improvise",0
-phrase32 BYTE "This feels expensive already",0
-phrase33 BYTE "I have isolated the dramatic variables",0
+phrase32 BYTE "ciworgncasp fghyk asd234n",0
+phrase33 BYTE "alert system fail alert intruder intruder",0
 phrase34 BYTE "The armor has trust issues again",0
 phrase35 BYTE "The diagnostics have entered their flop era",0
 phrase36 BYTE "The protocol was more of a suggestion",0
@@ -43,12 +43,12 @@ phrase36 BYTE "The protocol was more of a suggestion",0
 ; increasingly strange...
 phrase37 BYTE "The machine knows what you did",0
 phrase38 BYTE "Something in the system is blinking back",0
-phrase39 BYTE "The logs are becoming self aware",0
-phrase40 BYTE "I do not remember authorizing that",0
-phrase41 BYTE "Someone else has used this terminal",0
+phrase39 BYTE "who are we and why are we here",0
+phrase40 BYTE "fn394ufnw 3fi49",0
+phrase41 BYTE "Someone else has entered this terminal",0
 phrase42 BYTE "The silence between keys is suspicious",0
 phrase43 BYTE "I thought that process was terminated",0
-phrase44 BYTE "That was not a system message",0
+phrase44 BYTE "who are you",0
 
 ; one table of phrase addresses (Irvine, Ch. 4.4)
 phraseTable LABEL DWORD
