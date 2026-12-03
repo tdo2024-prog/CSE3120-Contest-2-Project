@@ -210,6 +210,16 @@ main PROC
        jmp NoKeyPressed
 
    InstantFail:
+       ; showing the incorrect character triggering incorrect message
+       push eax
+       mov eax, lightRed
+       call SetTextColor
+       pop eax
+       call WriteChar
+
+       mov eax, lightGray
+       call SetTextColor
+   
        mov edx, OFFSET msgIncorrect
        call WriteString
        call Crlf
