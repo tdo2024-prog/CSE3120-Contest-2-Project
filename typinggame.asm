@@ -35,6 +35,18 @@ msgReady BYTE "Press SPACEBAR to start...",0Dh,0Ah,0
 msgStarted BYTE "Let's begin!",0Dh,0Ah,0
 msgReplay BYTE "Press R to replay, press any other key to exit.",0Dh,0Ah,0
 
+; escape room progress and lock variables
+currentLock DWORD 1
+lock1Unlocked BYTE 0       ; changed to 1 when unlocked
+lock2Unlocked BYTE 0       ; changed to 1 when unlocked
+lock3Unlocked BYTE 0       ; changed to 1 when unlocked
+
+targetPerLock DWORD 10      ; must successfully 10 phrases to move on to next lock
+lockSuccessCount DWORD 0    ; tracks the successes on the current lock
+msgLockProgresss BYTE "LOCK UNLOCKED! Moving onto the next security tier..."
+msgEscapeWin BYTE "ACCESS GRANTED: YOU ESCAPED THE CPU!"
+
+
 ; Timer values (Irvine, Ch. 5, Sec. 5.4.3)
 startTime DWORD 0
 durationMs DWORD 0
