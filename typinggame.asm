@@ -22,7 +22,7 @@ msgTitle BYTE "========================================",0Dh,0Ah
          BYTE "        SYSTEM STATUS: ONLINE           ",0Dh,0Ah,0
 
 msgTimeUp BYTE "Time's up, you didn't ESCAPE THE CPU!",0Dh,0Ah
-          BYTE "how'd you do?",0Dh,0Ah,0
+          BYTE "How'd you do?",0Dh,0Ah,0
 
 ; Timer menu (Irvine, Chapter 3.4)
 msgMenu BYTE "Select timer:",0Dh,0Ah
@@ -35,6 +35,10 @@ msgSelected BYTE "Selected duration (seconds): ",0
 msgReady BYTE "Press SPACEBAR to start...",0Dh,0Ah,0
 msgStarted BYTE "Let's begin!",0Dh,0Ah,0
 msgReplay BYTE "Press R to replay, press any other key to exit.",0Dh,0Ah,0
+
+; for displaying progress for each lock
+msgProgressLabel BYTE "Progress: ", 0
+msgSlash BYTE "/", 0
 
 ; escape room progress and lock variables
 currentLock DWORD 1
@@ -142,6 +146,7 @@ main PROC
         jne PickPhrase
         mov usedFlags[ebx], 1
 
+   ; displaying the lock #
    call Clrscr
    mov edx, OFFSET msgLockHeader
    call WriteString
@@ -149,6 +154,19 @@ main PROC
    call WriteDec
    call Crlf
 
+   ; for displaying progress for each lock
+   mov edx, OFFSET msgProgressLabel
+   call WriteString
+   mov eax, lockSuccessCount
+   call WriteDec
+   mov edx, OFFSET msgSlash
+   call WriteString
+   mov eax, targetPerLock
+   call WriteDec
+   call crlf
+   call crlf
+
+   ; adjusting target and phrase table 
    mov eax, ebx
    shl eax, 2
    mov edx, phraseTable[eax]
