@@ -135,10 +135,22 @@ main PROC
         cmp eax, durationMs
         jae GameTimeup
 
-        mov eax, usedCount
-        cmp eax, phraseCount  ; stop selecting when every phrase has been used
-        jb PhrasesAvailable   ; (Chapter 6 cmp and jumps)
-        call ResetPhrases
+        ; adjusting movement through locks
+        mov eax, currentLock
+        cmp eax, 1
+        je Tier1Pool
+        cmp eax, 2
+        je Tier2Pool
+        jmp Tier3Pool
+
+    Tier1Pool:
+
+    Tier2Pool:
+    
+    Tier3Pool:
+    
+    ValidatePhrase:
+    
     PhrasesAvailable:
 
         mov eax, phraseCount  ; choose easier prompts before stranger dialogue
