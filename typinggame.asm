@@ -264,6 +264,13 @@ main PROC
         mov edx, OFFSET msgLockProgress
         call WriteString
         call Crlf
+        mov edx, OFFSET msgLockHeader
+        call WriteString
+        mov eax, currentLock
+        call WriteDec
+        call Crlf
+        call Crlf
+
         mov edx, OFFSET msgReady
         call WriteString
    
@@ -353,7 +360,16 @@ main PROC
        mov durationMs, eax
        mov lastSeconds, -1
 
+       call Clrscr
+       mov eax, lightCyan
+       call SetTextColor
+       mov edx, OFFSET msgTitle
+       call WriteString
+       mov eax, lightGray
+       call SetTextColor
        call Crlf
+
+
        mov edx, OFFSET msgReady
        call WriteString
        jmp WaitForSpace       ; jump back to start prompt
