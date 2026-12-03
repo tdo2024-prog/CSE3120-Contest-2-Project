@@ -162,6 +162,10 @@ main PROC
    mov eax, lightGray
    call SetTextColor
 
+   mov dh, 4
+   mov dl, 0
+   call Gotoxy
+
    ; for displaying progress for each lock
    mov edx, OFFSET msgProgressLabel
    call WriteString
@@ -175,7 +179,7 @@ main PROC
    call crlf
 
    ; moving the cursor for space for header
-   mov dh, 5
+   mov dh, 6
    mov dl, 0
    call Gotoxy
 
