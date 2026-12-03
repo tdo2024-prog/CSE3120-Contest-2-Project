@@ -193,12 +193,17 @@ main PROC
        cmp esi, 63
        jae NoKeyPressed
 
+       mov ebx, targetPtr
+       mov dl, [ebx+esi]
+       cmp al, dl
+       jne InstantFail
+
        mov userBuffer[esi], al  ; each char is put into userBuffer and displayed
        mov BYTE PTR userBuffer[esi+1], 0 ; end input
-       mov ebx, targetPtr
-       mov dl, [ebx+esi]        ; expected character
-       call ColorTypedChar      ; show character in green or red
+       call ColorTypedChar
        inc inputIndex
+       jmp NoKeyPressed
+       
     NoKeyPressed:
        
        mov eax, 10
