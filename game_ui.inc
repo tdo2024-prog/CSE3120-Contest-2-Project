@@ -1,53 +1,70 @@
 ; ASCII interface. No external graphics libraries required.
 .data
-msgTitle BYTE "============================================================",0Dh,0Ah
-         BYTE "      E S C A P E   T H E   C P U   / /   2 . 0",0Dh,0Ah
-         BYTE "============================================================",0Dh,0Ah,0
-msgChip BYTE "                 | | | | | | | |",0Dh,0Ah
-        BYTE "              +-------------------+",0Dh,0Ah
-        BYTE "           ---|    +---------+    |---",0Dh,0Ah
-        BYTE "           ---|    | CPU_02  |    |---",0Dh,0Ah
-        BYTE "           ---|    |  FAULT  |    |---",0Dh,0Ah
-        BYTE "           ---|    +---------+    |---",0Dh,0Ah
-        BYTE "              +-------------------+",0Dh,0Ah
-        BYTE "                 | | | | | | | |",0Dh,0Ah,0
-msgStory BYTE "[CRITICAL SYSTEM FAILURE]",0Dh,0Ah
-         BYTE "An unknown AI has trapped you inside the CPU.",0Dh,0Ah
-         BYTE "Breach three security locks before the firewalls seal.",0Dh,0Ah
-         BYTE "Your keyboard is your only way out.",0Dh,0Ah,0
-msgMode1 BYTE "[1] ROOKIE OPERATOR    - 2 phrases/lock, generous time",0Dh,0Ah,0
-msgMode2 BYTE "[2] SYSTEM ENGINEER    - 3 phrases/lock, moderate time",0Dh,0Ah,0
-msgMode3 BYTE "[3] NIGHTMARE PROTOCOL - 3 phrases/lock, one mistake = reject",0Dh,0Ah,0
-msgRules BYTE "Type exactly. ENTER verifies. BACKSPACE corrects input.",0Dh,0Ah
-         BYTE "Rookie/Engineer may repair errors; Nightmare rejects them.",0Dh,0Ah
-         BYTE "Select difficulty [1-3]: ",0
-msgLine BYTE "============================================================",0Dh,0Ah,0
-msgLock1 BYTE "LOCK 1 / AUTHENTICATION",0Dh,0Ah,0
-msgLock2 BYTE "LOCK 2 / SYSTEM CORRUPTION",0Dh,0Ah,0
-msgLock3 BYTE "LOCK 3 / CRITICAL BREACH",0Dh,0Ah,0
-story1 BYTE "AI: Welcome, operator. Please verify your identity.",0Dh,0Ah,0
-story2 BYTE "AI: Something is rewriting my memory. Keep typing.",0Dh,0Ah,0
-story3 BYTE "AI: I know who you are. I cannot let you leave.",0Dh,0Ah,0
-msgBudget BYTE "Time budget (seconds): ",0
-msgRequired BYTE "Phrases required: ",0
-msgCountdown BYTE "TIME LEFT: ",0
+msgTitle BYTE 0Dh,0Ah
+        BYTE "                       L1 CACHE  //  0x00000000  //  64B",0Dh,0Ah
+        BYTE "        +--------------------------------------------------------------+",0Dh,0Ah
+        BYTE "           ##### ##### #####  ###  ####  #####     ##### #   # #####",0Dh,0Ah
+        BYTE "           #     #     #     #   # #   # #           #   #   # #",0Dh,0Ah
+        BYTE "           ####  ##### #     ##### ####  ####        #   ##### ####",0Dh,0Ah
+        BYTE "           #         # #     #   # #     #           #   #   # #",0Dh,0Ah
+        BYTE "           ##### ##### ##### #   # #     #####       #   #   # #####",0Dh,0Ah
+        BYTE 0Dh,0Ah
+        BYTE "                               ##### ####  #   #",0Dh,0Ah
+        BYTE "                               #     #   # #   #",0Dh,0Ah
+        BYTE "                               #     ####  #   #",0Dh,0Ah
+        BYTE "                               #     #     #   #",0Dh,0Ah
+        BYTE "                               ##### #      ###",0Dh,0Ah
+        BYTE "        +--------------------------------------------------------------+",0Dh,0Ah
+        BYTE "                            2 . 0   /   A R C A D E",0Dh,0Ah,0
+msgChip BYTE "              00 01 10 11  |  CACHE LINE CORRUPTED  |  FF FE FD FC",0Dh,0Ah,0
+msgStory BYTE "                      BREACH 3 LOCKS. ESCAPE THE MACHINE.",0Dh,0Ah,0
+msgMode1 BYTE "                                  [1]  ROOKIE",0Dh,0Ah,0
+msgMode2 BYTE "                                 [2]  ENGINEER",0Dh,0Ah,0
+msgMode3 BYTE "                                 [3]  NIGHTMARE",0Dh,0Ah,0
+msgRules BYTE "                     TYPE + ENTER  /  BACKSPACE TO REPAIR*",0Dh,0Ah
+        BYTE "                               *Except Nightmare",0Dh,0Ah
+        BYTE "                             SELECT MODE [1-3]: ",0
+msgLine BYTE "        +==============================================================+",0Dh,0Ah,0
+msgLock1 BYTE "                             [ 01 ]  AUTHENTICATION",0Dh,0Ah,0
+msgLock2 BYTE "                           [ 02 ]  SYSTEM CORRUPTION",0Dh,0Ah,0
+msgLock3 BYTE "                            [ 03 ]  CRITICAL BREACH",0Dh,0Ah,0
+story1 BYTE "                           AI > Verify your identity.",0Dh,0Ah,0
+story2 BYTE "                     AI > Something is rewriting my memory.",0Dh,0Ah,0
+story3 BYTE "                          AI > I cannot let you leave.",0Dh,0Ah,0
+msgBudget BYTE "                         TIME LIMIT (SEC) : ",0
+msgRequired BYTE "                         KEYS TO UNLOCK   : ",0
+msgCountdown BYTE "[ TIME LEFT ]  ",0
 msgSeconds BYTE "s   ",0
-msgProgress BYTE "LOCK PROGRESS: ",0
+msgProgress BYTE "[ KEYS ]       ",0
 msgSlash BYTE "/",0
-msgTarget BYTE "RETYPE THE FOLLOWING EXACTLY, THEN PRESS ENTER:",0Dh,0Ah,0
+msgTarget BYTE "// TYPE THE KEY BELOW + ENTER",0Dh,0Ah,0
 msgType BYTE "TYPE> ",0
 msgBlank BYTE 65 DUP(' '),0
 msgWin BYTE "ACCESS GRANTED // CPU ESCAPED",0Dh,0Ah
        BYTE "All three locks are open. The resistance lives on.",0Dh,0Ah,0
-msgWinArt BYTE "              .-----------------.",0Dh,0Ah
-          BYTE "              |   SYSTEM FREE   |",0Dh,0Ah
-          BYTE "              |    [ UNLOCK ]   |",0Dh,0Ah
-          BYTE "              '-----------------'",0Dh,0Ah,0
-msgSkull BYTE "                 .----------.",0Dh,0Ah
-         BYTE "                /  [X] [X]   \",0Dh,0Ah
-         BYTE "               |      ^       |",0Dh,0Ah
-         BYTE "               |    =====     |",0Dh,0Ah
-         BYTE "                \____________/",0Dh,0Ah,0
+msgWinArt BYTE "                       .-------.",0Dh,0Ah
+          BYTE "                      /  .---.  \",0Dh,0Ah
+          BYTE "                      |  |   |  |",0Dh,0Ah
+          BYTE "                      |  |   '--'",0Dh,0Ah
+          BYTE "                  +---------------+",0Dh,0Ah
+          BYTE "                  |     .---.     |",0Dh,0Ah
+          BYTE "                  |     | o |     |",0Dh,0Ah
+          BYTE "                  |      | |      |",0Dh,0Ah
+          BYTE "                  |     '---'     |",0Dh,0Ah
+          BYTE "                  +---------------+",0Dh,0Ah
+          BYTE "                [ ALL LOCKS RELEASED ]",0Dh,0Ah,0
+msgSkull BYTE "                 .-==========-.",0Dh,0Ah
+         BYTE "               .'  _        _  '.",0Dh,0Ah
+         BYTE '              /  ." ".    ." ".  \',0Dh,0Ah
+         BYTE "             |   |[X]|    |[X]|   |",0Dh,0Ah
+         BYTE "             |    '-'  /\  '-'    |",0Dh,0Ah
+         BYTE "              \       /__\       /",0Dh,0Ah
+         BYTE "               |  .----------.  |",0Dh,0Ah
+         BYTE "               |  |+-+-+-+-+-|  |",0Dh,0Ah
+         BYTE "               \  |+-+-+-+-+-|  /",0Dh,0Ah
+         BYTE "                '. '--------' .'",0Dh,0Ah
+         BYTE "                  '-.______.-'",0Dh,0Ah
+         BYTE "             [ T-800 // TERMINATED ]",0Dh,0Ah,0
 msgFail1 BYTE "GAME OVER // CYBERDYNE TRAINING SIMULATION",0Dh,0Ah
          BYTE "Training failed. The resistance needs another operator.",0Dh,0Ah
          BYTE "Reboot. You'll be back.",0Dh,0Ah,0
@@ -58,6 +75,7 @@ msgFail3 BYTE "GAME OVER // JUDGMENT DAY",0Dh,0Ah
          BYTE "T-800: SESSION TERMINATED.",0Dh,0Ah
          BYTE "The CPU is no longer accepting human input.",0Dh,0Ah,0
 msgFailedLock BYTE "Security lock reached: ",0
+msgArcadeStart BYTE "                         [ PRESS SPACE TO START ]",0Dh,0Ah,0
 .code
 ShowTitle PROC USES eax edx
     call Clrscr
@@ -164,7 +182,9 @@ ShowLockIntro PROC USES eax ebx edx
     call WriteDec
     call Crlf
     call Crlf
-    mov edx, OFFSET msgReady
+    mov edx, OFFSET msgLine
+    call WriteString
+    mov edx, OFFSET msgArcadeStart
     call WriteString
     ret
 ShowLockIntro ENDP
