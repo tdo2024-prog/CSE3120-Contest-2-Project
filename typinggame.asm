@@ -43,8 +43,9 @@ lock3Unlocked BYTE 0       ; changed to 1 when unlocked
 
 targetPerLock DWORD 10      ; must successfully 10 phrases to move on to next lock
 lockSuccessCount DWORD 0    ; tracks the successes on the current lock
-msgLockProgresss BYTE "LOCK UNLOCKED! Moving onto the next security tier..."
-msgEscapeWin BYTE "ACCESS GRANTED: YOU ESCAPED THE CPU!"
+msgLockProgress BYTE "LOCK UNLOCKED! Moving onto the next security tier...", 0Dh, 0Ah, 0
+msgIncorrect BYTE 0Dh, 0Ah, "INCORRECT! Moving to next prompt...", 0Dh, 0Ah, 0
+msgEscapeWin BYTE "ACCESS GRANTED: YOU ESCAPED THE CPU!", 0Dh, 0Ah, 0
 
 
 ; Timer values (Irvine, Ch. 5, Sec. 5.4.3)
@@ -251,7 +252,7 @@ main PROC
         ; checking if 10 phrases is met
         mov eax, lockSuccessCount
         cmp eax, targetPerLock
-        jge Advance Lock
+        jge AdvanceLock
         jmp NextPhrase
     
     IncorrectPhrase:
