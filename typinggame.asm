@@ -37,7 +37,7 @@ msgStarted BYTE "Let's begin!",0Dh,0Ah,0
 msgReplay BYTE "Press R to replay, press any other key to exit.",0Dh,0Ah,0
 
 ; for displaying progress for each lock
-msgProgressLabel BYTE "Progress: ", 0
+msgProgressLabel BYTE "PROGRESS: ", 0
 msgSlash BYTE "/", 0
 
 ; escape room progress and lock variables
@@ -55,6 +55,9 @@ msgLockTop    BYTE "========================================", 0Dh, 0Ah
               BYTE " >>> SECURITY BREACH ACTIVE: LOCK #", 0
 msgLockBottom BYTE " <<<", 0Dh, 0Ah
               BYTE "========================================", 0Dh, 0Ah, 0
+
+msgWinTop    BYTE "========================================", 0Dh, 0Ah, 0
+msgWinBottom BYTE "========================================", 0Dh, 0Ah, 0
 
 
 ; Timer values (Irvine, Ch. 5, Sec. 5.4.3)
@@ -344,8 +347,19 @@ main PROC
     WinEscapeRoom:
         mov lock3Unlocked, 1
         call Clrscr
+
+        ; green victory banner
+        mov eax, lightGreen
+        call SetTextColor
+        mov edx, OFFSET msgWinTop
+        call WriteString
         mov edx, OFFSET msgEscapeWin
         call WriteString
+        call Crlf
+        mov edx, OFFSET msgWinBottom
+        call WriteString
+        mov eax, lightGray
+        call SetTextColor
 
         call GetMseconds
         sub eax, startTime
