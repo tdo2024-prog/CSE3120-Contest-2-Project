@@ -261,6 +261,21 @@ main PROC
 
    ResetForNextLock:
         call Clrscr
+        mov edx, OFFSET msgLockProgress
+        call WriteString
+        call Crlf
+        mov edx, OFFSET msgReady
+        call WriteString
+   
+   WaitForNextSpace:
+        call ReadChar
+        cmp al, ' '
+        jne WaitForNextSpace
+
+        mov edx, OFFSET msgStarted
+        call WriteString
+        call Crlf
+
         mov inputIndex, 0
         mov BYTE PTR userBuffer, 0
         call GetMseconds
