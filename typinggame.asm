@@ -273,9 +273,22 @@ main PROC
         cmp eax, 2
         je UnlockLock2
         jmp WinEscapeRoom
+
     UnlockLock1:
+        mov lock1Unlocked, 1
+        mov currentLock, 2
+        jmp ResetForNextLock
+
     UnlockLock2:
+        mov lock2Unlocked, 1
+        mov currentLock, 3
+        jmp ResetForNextLock
+
     WinEscapeRoom:
+        mov lock3Unlocked, 1
+        mov edx, OFFSET msgEscapeWin
+        call WriteString
+        jmp GameTimeUp
 
     NextPhrase:
         call Crlf
