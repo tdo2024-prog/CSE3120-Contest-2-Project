@@ -58,6 +58,8 @@ msgLockBottom BYTE " <<<", 0Dh, 0Ah
 
 msgWinTop    BYTE "========================================", 0Dh, 0Ah, 0
 msgWinBottom BYTE "========================================", 0Dh, 0Ah, 0
+msgFailTop    BYTE "########################################", 0Dh, 0Ah, 0
+msgFailBottom BYTE "########################################", 0Dh, 0Ah, 0
 
 
 ; Timer values (Irvine, Ch. 5, Sec. 5.4.3)
@@ -389,12 +391,24 @@ main PROC
     SaveElapsed:
        mov elapsedMs, eax
        call Crlf
+
+       mov eax, lightRed
+       call SetTextColor
+       mov edx, OFFSET msgFailTop
+       call WriteString
        mov edx, OFFSET msgTimeUp
        call WriteString
+       call crlf
+       mov edx, OFFSET msgFailBottom
+       call WriteString
+       mov eax, lightGray
+       call SetTextColor
+
+
        call ShowScore      ; display correct phrase count
        call ShowWPM        ; display words per minute
+       call Crlf
        
-
        mov edx, OFFSET msgReplay
        call WriteString
        jmp WaitForReplay
