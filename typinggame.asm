@@ -253,10 +253,29 @@ main PROC
         cmp eax, targetPerLock
         jge Advance Lock
         jmp NextPhrase
-        ;jne NextPhrase     ; skips correctCount when they are different
-        ;inc correctCount   ; add to correct phrases when they match
-        ;INVOKE Str_length, targetPtr  ; receives the phrase address and returns its length in EAX
-        ;add correctChars, eax
+    
+    IncorrectPhrase:
+        mov edx, OFFSET msgIncorrect
+        call WriteString
+        call Crlf
+        mov inputIndex, 0
+        mov BYTE PTR userBuffer, 0
+        jmp PickPhrase
+
+    AdvanceLock:
+        mov edx, OFFSET msgLockProgress
+        call WriteString
+        call Crlf
+        mov lockSuccessCount, 0
+        mov eax, currentLock
+        cmp eax, 1
+        je UnlockLock1
+        cmp eax, 2
+        je UnlockLock2
+        jmp WinEscapeRoom
+    UnlockLock1:
+    UnlockLock2:
+    WinEscapeRoom:
 
     NextPhrase:
         call Crlf
