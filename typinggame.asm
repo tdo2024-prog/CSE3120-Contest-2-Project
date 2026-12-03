@@ -143,11 +143,22 @@ main PROC
         je Tier2Pool
         jmp Tier3Pool
 
+    ; adjusting which phrases to pick from depending on tier
     Tier1Pool:
+        mov eax, 12
+        call RandomRange
+        jmp ValidatePhrase
 
     Tier2Pool:
-    
+        mov eax, 12
+        call RandomRange
+        add eax, 12
+        jmp ValidatePhrase
+
     Tier3Pool:
+        mov eax, 20
+        call RandomRange
+        add eax, 24
     
     ValidatePhrase:
     
